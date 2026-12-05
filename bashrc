@@ -438,22 +438,22 @@ elif [[ $FACILITY = "local" ]]; then
         #export FC=gfortran-9
 
         ## Homebrew compilers
-        export HOMEBREW_CC=gcc-15
-        export HOMEBREW_CXX=g++-15
-        export HOMEBREW_CPP=cpp-15
-        export HOMEBREW_CXXCPP=cpp-15
-        export HOMEBREW_FC=gfortran-15
+        export HOMEBREW_CC=gcc-16
+        export HOMEBREW_CXX=g++-16
+        export HOMEBREW_CPP=cpp-16
+        export HOMEBREW_CXXCPP=cpp-16
+        export HOMEBREW_FC=gfortran-16
         export HOMEBREW_VERBOSE=1
 
         ## Open-MPI
         export OMPI_DIR=$HOMEBREW_PREFIX
         export OMPI_ROOT=$OMPI_DIR
-        export OMPI_CC=gcc-15
-        export OMPI_CXX=g++-15
-        export OMPI_FC=gfortran-15
+        export OMPI_CC=gcc-16
+        export OMPI_CXX=g++-16
+        export OMPI_FC=gfortran-16
 
         ## HDF5
-        export HDF5_DIR=$HOMEBREW_PREFIX/Cellar/hdf5-mpi/1.14.6
+        export HDF5_DIR=$HOMEBREW_PREFIX/Cellar/hdf5-mpi/2.3.0
         export HDF5_ROOT=$HDF5_DIR
         export HDF5_INCLUDE_DIRS=$HDF5_DIR/include
         export HDF5_INCLUDE_OPTS=$HDF5_INCLUDE_DIRS
@@ -477,10 +477,19 @@ elif [[ $FACILITY = "local" ]]; then
 
         export PATH=$QTDIR/bin:$PATH
 
+        ## CMake default compilers
         export CMAKE_MODULE_PATH=$QTDIR/lib/cmake
-        export CMAKE_C_COMPILER=gcc-15
-        export CMAKE_CXX_COMPILER=g++-15
-        export CMAKE_FC_COMPILER=gfortran-15
+        export CMAKE_C_COMPILER=gcc-16
+        export CMAKE_CXX_COMPILER=g++-16
+        export CMAKE_Fortran_COMPILER=gfortran-16
+        export CMAKE_FC_COMPILER=$CMAKE_Fortran_COMPILER
+
+        ## PFUnit
+        export PFUNIT_DIR=$HOME/.local/PFUNIT-4.15
+
+        ## Fix certificate issue
+        [[ -e $HOME/.certs/ca-cert.pem ]] && export NODE_EXTRA_CA_CERTS=$HOME/.certs/ca-cert.pem
+
      elif [[ "$(uname)" = "Linux" ]]; then
 
         ## Add VisIt bin directory to PATH
