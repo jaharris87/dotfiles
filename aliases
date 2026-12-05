@@ -23,6 +23,7 @@ alias lsa="ls -oa"
 ## Set SVN colors
 alias svn="python3 $HOME/misc/svn-color/svn-color.py"
 alias svnlog="svn log -l 5 -v"
+alias svndiff='svn diff --diff-cmd "$HOME/bin/svn-vimdiff"'
 
 ## Set diff colors (default palette is --palette="rs=0:hd=1:ad=32:de=31:ln=36") (only available in diffutils version >= 3.4)
 diffver=$(diff -v | sed -n '1 s/^.*\s\([0-9.]*\)$/\1/p')
